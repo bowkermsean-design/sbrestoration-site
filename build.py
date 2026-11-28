@@ -1,9 +1,14 @@
-"""Build the SEO-upgraded deploy/ folder from the backed-up live page.
+"""RETIRED one-time migration script — do not run.
 
-Changes only: <head> tags, image sources/alt text, footer address line,
-and restores the Netlify form attributes. Everything else stays byte-for-byte.
+It rebuilt docs/ from the old Netlify page (2026-11-28). Since then docs/ is
+edited directly and the form posts to the Google Apps Script handler in
+apps-script/ (not FormSubmit), so running this would undo those changes.
+Kept only as a record of how the SEO upgrade was made. See BRIEF.md.
 """
 import base64, json, os, re, sys
+
+if "--i-know-this-is-retired" not in sys.argv:
+    sys.exit("build.py is retired: edit docs/ directly. See BRIEF.md.")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "live-backup-2026-11-28.html")

@@ -295,10 +295,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
    <p class="lede">Tell us about your boat or vehicle and add a few photos of the seats or areas that need work. We&rsquo;ll get back to you with an estimate.</p>
    <div class="split"><div>
    <!-- Netlify Form: submissions (including photos) are stored by Netlify and emailed via the site's form notification. -->
-   <form enctype='multipart/form-data' id='estimateForm' method='POST' name='estimate' action='https://formsubmit.co/[email removed]'>
-        <input type="hidden" name="_subject" value="New estimate request from your website">
-    <input type="hidden" name="_next" value="https://sbrestorationmi.com/thanks.html">
-    <input type="hidden" name="_template" value="table">
+   <form id='estimateForm' name='estimate' data-endpoint='https://script.google.com/macros/s/AKfycbzDMhuLgT3EPu_elVoebcnxWbgWLi1ZDgf0gfYLBiJkqgBy0_YAvsuK9QBXDzHBF9Ku/exec'>
     <p class="hp"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
     <div class="row">
      <label>Name<input name="name" required autocomplete="name"></label>
@@ -377,9 +374,25 @@ photos.addEventListener('change',()=>{
 form.addEventListener('submit',async e=>{
  e.preventDefault();
  send.disabled=true;
- await prepping;
- statusEl.textContent='Sending\u2026';
- form.submit();
+ const photos=await prepping;
+ statusEl.textContent='Sending…';
+ try{
+  // Sent to the shop's Google Apps Script handler (apps-script/Code.gs), which
+  // emails the request with the photos attached. Plain-text JSON keeps it a
+  // simple request, so the browser needs no CORS preflight.
+  const fd=new FormData(form);
+  const toB64=f=>new Promise((ok,bad)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=bad;r.readAsDataURL(f)});
+  const payload={};
+  ['name','phone','email','type','details','_honey'].forEach(k=>payload[k]=fd.get(k)||'');
+  payload.photos=await Promise.all(photos.map(async f=>({name:f.name,type:f.type||'image/jpeg',data:await toB64(f)})));
+  const r=await fetch(form.dataset.endpoint,{method:'POST',body:JSON.stringify(payload)});
+  const result=await r.json();
+  if(!result.ok)throw new Error(result.message||'failed');
+  location.href='/thanks.html';
+ }catch(err){
+  statusEl.textContent='That didn’t send. Please call or text 616-312-6582 and we’ll take it from there.';
+  send.disabled=false;
+ }
 });
 
 </script>
