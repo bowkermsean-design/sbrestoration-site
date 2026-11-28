@@ -86,10 +86,8 @@ data = {
         "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s}} for s in services]},
 }
 og_img = SITE + "images/boat-helm-rear-seating-tan-navy-zeeland-mi.jpg"
-head_add = f"""<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+head_add = f"""<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="{SITE}">
 <meta property="og:type" content="website">
