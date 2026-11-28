@@ -145,7 +145,7 @@ thanks = thanks[:thanks.index("<script>\nconst form")] + "</body>\n</html>\n"
 thanks = re.sub(r"<title>.*?</title>", "<title>Thanks | SB Restoration</title>", thanks)
 thanks = thanks.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
 open(os.path.join(OUT, "thanks.html"), "w", encoding="utf-8").write(thanks)
-open(os.path.join(OUT, "CNAME"), "w").write("sbrestorationmi.com\n")
+open(os.path.join(OUT, "CNAME"), "w").write("sbrestorationmi.com")
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
 
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html)
